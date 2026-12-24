@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IPIXEL LTD — Mobile Applications &amp; Compliance</title>
-  <meta name="description" content="Official developer page, privacy policy, and support information for IPIXEL LTD (Company No. 17448835)." />
+  <title>IPIXEL LTD — Mobile Applications &amp; Engineering Studio</title>
+  <meta name="description" content="IPIXEL LTD builds thoughtful, reliable mobile applications and digital products with user care, privacy, and Google Play compliance at the core." />
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f3f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --ok-bg: #ecfdf5;
-      --ok-text: #065f46;
-      --radius: 16px;
+      color-scheme: dark;
+      --bg: #070b14;
+      --surface: #0e1526;
+      --surface-2: #141e35;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --radius: 18px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -26,56 +25,106 @@
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(900px 420px at 50% -80px, rgba(37, 99, 235, 0.12), transparent 70%),
+        radial-gradient(900px 420px at 15% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(800px 420px at 85% 5%, rgba(129, 140, 248, 0.14), transparent 60%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
     .wrap {
-      max-width: 900px;
-      margin: 40px auto 64px;
-      padding: 0 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px 72px;
+    }
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #070b14;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--surface-2);
+      color: var(--text);
     }
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
-      border-radius: var(--radius);
-      padding: 36px;
-      box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.55);
-      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding: 46px 0 32px;
     }
-    .badge {
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
       font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
+      font-weight: 600;
       margin-bottom: 16px;
     }
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34d399;
+      background: var(--ok);
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 4vw, 38px);
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
     }
     .hero p {
-      margin: 0 0 22px;
-      color: #cbd5e1;
-      font-size: 15.5px;
-      max-width: 62ch;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 16px;
     }
-    .hero-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -84,90 +133,119 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
-    .btn:active { transform: translateY(1px); }
     .btn-primary {
-      background: #ffffff;
-      color: #0f172a;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060a12;
     }
-    .btn-primary:hover { background: #f1f5f9; }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
-    nav.toc {
-      position: sticky;
-      top: 12px;
-      z-index: 10;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px;
-      margin-bottom: 20px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 6px 20px -16px rgba(15, 23, 42, 0.35);
-    }
-    nav.toc a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 9px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    nav.toc a:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .section {
+    .btn-secondary {
       background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .hero-visual {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 32px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 18px;
+      box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+    }
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 42px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .metric-lbl {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    section {
+      padding: 34px 0;
       scroll-margin-top: 76px;
     }
-    .section-head {
+    .sec-head {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
     }
     h2 {
       margin: 0;
-      font-size: 20px;
-      letter-spacing: -0.02em;
+      font-size: 26px;
+      letter-spacing: -0.025em;
     }
-    .tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .sec-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 68ch;
+      margin: 0 0 20px;
     }
-    .grid {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 10px 0 8px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
     .kv {
@@ -176,76 +254,307 @@
       border-radius: 12px;
       padding: 14px 16px;
     }
-    .kv-label {
-      font-size: 12px;
-      font-weight: 600;
+    .kv-k {
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
       margin-bottom: 4px;
     }
-    .kv-val {
+    .kv-v {
       font-size: 15px;
       font-weight: 600;
-      color: var(--text);
       word-break: break-word;
     }
-    .kv-val a {
+    .kv-v a {
       color: var(--accent);
       text-decoration: none;
     }
-    .kv-val a:hover { text-decoration: underline; }
-    p { margin: 0 0 12px; color: var(--text); }
-    p:last-child { margin-bottom: 0; }
-    .list {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
+    .kv-v a:hover { text-decoration: underline; }
+    .notice {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #d1fae5;
+      font-size: 14px;
     }
-    .list-item {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    ul.clean {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
       font-size: 14.5px;
     }
-    .list-item strong { color: var(--text); }
-    .callout {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      font-size: 14px;
-      border: 1px solid rgba(6, 95, 70, 0.16);
-    }
-    .footer {
-      text-align: center;
-      padding: 20px 12px 0;
-      font-size: 13px;
+    ul.clean li { margin-bottom: 6px; }
+    footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
       color: var(--muted);
+      font-size: 13.5px;
     }
-    @media (max-width: 680px) {
-      .hero { padding: 26px 22px; }
-      .section { padding: 22px 18px; }
-      .grid { grid-template-columns: 1fr; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .kv-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <div class="badge"><span class="dot" aria-hidden="true"></span> Verified Publisher Info</div>
-      <h1>IPIXEL LTD</h1>
-      <p>
-        Private Limited Company registered in England and Wales. Official developer reference,
-        privacy documentation, data deletion instructions, and support contact for Google Play.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:ipixelsupport@gmail.com">Contact Support</a>
-        <button class="btn btn-ghost" type="button" id="copy-email">Copy ipixelsupport@gmail.com</button>
-      </div>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">iP</span>
+        <span>IPIXEL LTD</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#products">Products</a>
+        <a href="#care">User Care</a>
+        <a href="#company">Company</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#deletion">Data Deletion</a>
+      </nav>
     </header>
 
-    <nav class="toc" aria-label="Sections">
-      <a href
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="pill"><span class="dot" aria-hidden="true"></span> UK Registered Mobile Studio</div>
+          <h1>Technology that respects people and everyday life.</h1>
+          <p>
+            <strong>IPIXEL LTD</strong> designs, engineers, and maintains mobile applications focused on
+            clarity, reliability, and practical utility. We care about our users&rsquo; time, privacy,
+            and device health — building software that makes daily life simpler and more modern.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:ipixelsupport@gmail.com">Contact Support</a>
+            <button class="btn btn-secondary" type="button" id="copy-email">Copy ipixelsupport@gmail.com</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 520 340" role="img" aria-label="Mobile engineering and user-first architecture illustration">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#818cf8" stop-opacity="0.12" />
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+            </defs>
+            <rect width="520" height="340" rx="14" fill="#0a1020" />
+            <circle cx="420" cy="70" r="110" fill="url(#g1)" />
+            <rect x="34" y="34" width="210" height="272" rx="22" fill="#111b33" stroke="#334155" stroke-width="2" />
+            <rect x="52" y="62" width="174" height="84" rx="12" fill="url(#g1)" />
+            <rect x="52" y="162" width="174" height="18" rx="6" fill="#1e293b" />
+            <rect x="52" y="190" width="124" height="14" rx="6" fill="#1e293b" />
+            <rect x="52" y="224" width="174" height="58" rx="12" fill="#0f172a" stroke="#1e293b" />
+            <rect x="274" y="54" width="212" height="106" rx="16" fill="#111b33" stroke="#334155" />
+            <text x="296" y="92" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">User-First Builds</text>
+            <text x="296" y="118" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Clean UI · Low overhead</text>
+            <rect x="296" y="132" width="120" height="8" rx="4" fill="url(#g2)" />
+            <rect x="274" y="180" width="212" height="106" rx="16" fill="#111b33" stroke="#334155" />
+            <text x="296" y="218" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Privacy &amp; Trust</text>
+            <text x="296" y="244" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Transparent controls &amp; support</text>
+            <circle cx="446" cy="264" r="10" fill="#34d399" fill-opacity="0.25" />
+            <circle cx="446" cy="264" r="5" fill="#34d399" />
+          </svg>
+        </div>
+      </section>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">Mobile-First</div>
+          <div class="metric-lbl">Android &amp; cross-platform focus</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Privacy-Led</div>
+          <div class="metric-lbl">Minimal data footprint</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">UK Entity</div>
+          <div class="metric-lbl">Company No. 17448835</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Direct Care</div>
+          <div class="metric-lbl">ipixelsupport@gmail.com</div>
+        </div>
+      </div>
+
+      <section id="mission">
+        <div class="sec-head">
+          <h2>Our Mission &amp; Vision</h2>
+        </div>
+        <p class="sec-sub">
+          We believe technology should move the world forward quietly — without dark patterns,
+          aggressive tracking, or unnecessary complexity. Our goal is to craft durable software that
+          helps people work faster, stay organized, and feel confident about their digital space.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box" aria-hidden="true">01</div>
+            <h3>Practical Innovation</h3>
+            <p>We adopt modern engineering practices only where they deliver real speed, stability, and battery efficiency.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box" aria-hidden="true">02</div>
+            <h3>Human-Centered Design</h3>
+            <p>Interfaces are built for readability, accessibility, and calm daily use across screen sizes.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box" aria-hidden="true">03</div>
+            <h3>Long-Term Stewardship</h3>
+            <p>We maintain clear documentation, predictable updates, and responsive support channels.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="sec-head">
+          <h2>What We Build</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="icon-box" aria-hidden="true">UI</div>
+            <h3>Consumer &amp; Utility Applications</h3>
+            <p>Lightweight mobile tools focused on everyday workflows, visual polish, and dependable offline/online behavior.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box" aria-hidden="true">QA</div>
+            <h3>Release Engineering &amp; Compliance</h3>
+            <p>Structured testing, crash triage, store-policy alignment, and transparent user-rights workflows for Google Play.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="care">
+        <div class="sec-head">
+          <h2>Care for Our Users</h2>
+        </div>
+        <div class="card">
+          <p>
+            Every release goes through checks for performance, permission restraint, and clear user
+            communication. We never sell personal data, and we provide straightforward channels for
+            bug reports, feedback, and account/data requests.
+          </p>
+          <ul class="clean">
+            <li><strong>Minimal permissions:</strong> Request only capabilities tied directly to active features.</li>
+            <li><strong>Honest support:</strong> Real replies via <a href="mailto:ipixelsupport@gmail.com" style="color: var(--accent);">ipixelsupport@gmail.com</a>.</li>
+            <li><strong>Continuous refinement:</strong> Fixes and UX improvements prioritized by user impact.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="company">
+        <div class="sec-head">
+          <h2>Corporate Details</h2>
+        </div>
+        <div class="kv-grid">
+          <div class="kv">
+            <div class="kv-k">Legal Name</div>
+            <div class="kv-v">IPIXEL LTD</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Company Number</div>
+            <div class="kv-v">17448835</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Incorporated</div>
+            <div class="kv-v">9 September 2026</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Jurisdiction</div>
+            <div class="kv-v">Private Limited Company · England &amp; Wales</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Director &amp; PSC</div>
+            <div class="kv-v">Alla Serhiienko</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Support Email</div>
+            <div class="kv-v"><a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="kv" style="margin-top: 12px;">
+          <div class="kv-k">Registered Office</div>
+          <div class="kv-v">128 City Road, London, United Kingdom, EC1V 2NX</div>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <div class="sec-head">
+          <h2>Privacy Policy</h2>
+        </div>
+        <div class="card">
+          <p>
+            This Privacy Policy explains how <strong>IPIXEL LTD</strong> handles information across our
+            Google Play applications and support channels.
+          </p>
+          <ul class="clean">
+            <li><strong>Scope:</strong> Applies to mobile apps published by IPIXEL LTD and direct correspondence.</li>
+            <li><strong>Data processing:</strong> Limited to core functionality, diagnostics, security, and support inquiries. No sale of personal data.</li>
+            <li><strong>Platform services:</strong> Core OS and Play services may process technical metadata under their own terms.</li>
+            <li><strong>Security &amp; retention:</strong> Safeguards are applied proportionally; data is retained only as needed or required by law.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="deletion">
+        <div class="sec-head">
+          <h2>Account &amp; Data Deletion</h2>
+        </div>
+        <div class="card">
+          <p>
+            Users may request deletion of account or personal data associated with an app by emailing
+            <a href="mailto:ipixelsupport@gmail.com" style="color: var(--accent);">ipixelsupport@gmail.com</a>
+            with the subject line <strong>Data Deletion Request</strong>, the app name, and relevant account identifiers.
+          </p>
+          <div class="notice">
+            Deletion requests are verified and processed within applicable statutory timelines unless retention is legally required.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 IPIXEL LTD · 128 City Road, London, United Kingdom, EC1V 2NX</div>
+      <div style="display: flex; gap: 16px;">
+        <a href="#privacy">Privacy</a>
+        <a href="#deletion">Data Deletion</a>
+        <a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('copy-email');
+      if (!btn) return;
+      const email = 'ipixelsupport@gmail.com';
+      btn.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(email);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1800);
+        } catch (_) {
+          window.location.href = 'mailto:' + email;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
