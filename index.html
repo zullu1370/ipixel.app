@@ -176,7 +176,7 @@
       padding: 18px;
     }
     .metric-val {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -205,7 +205,7 @@
     .sec-sub {
       color: var(--muted);
       font-size: 14.5px;
-      max-width: 68ch;
+      max-width: 70ch;
       margin: 0 0 20px;
     }
     .grid-3 {
@@ -242,59 +242,88 @@
       display: grid;
       place-items: center;
       color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
     }
-    .kv-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .kv {
-      background: var(--surface-2);
+    .table-wrap {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: var(--radius);
+      overflow-x: auto;
     }
-    .kv-k {
-      font-size: 11.5px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      color: var(--muted);
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 4px;
+      background: var(--surface-2);
     }
-    .kv-v {
-      font-size: 15px;
-      font-weight: 600;
-      word-break: break-word;
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
     }
-    .kv-v a {
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--accent);
-      text-decoration: none;
+      margin-bottom: 6px;
     }
-    .kv-v a:hover { text-decoration: underline; }
     .notice {
       margin-top: 16px;
-      padding: 16px 18px;
+      padding: 15px 18px;
       border-radius: 14px;
       background: rgba(52, 211, 153, 0.08);
       border: 1px solid rgba(52, 211, 153, 0.25);
       color: #d1fae5;
       font-size: 14px;
     }
-    ul.clean {
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+    details p {
       margin: 10px 0 0;
-      padding-left: 18px;
       color: var(--muted);
       font-size: 14.5px;
     }
-    ul.clean li { margin-bottom: 6px; }
+    a.link { color: var(--accent); text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
     footer {
-      margin-top: 36px;
-      padding-top: 22px;
+      margin-top: 38px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px 24px;
       color: var(--muted);
       font-size: 13.5px;
     }
@@ -303,7 +332,7 @@
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3, .kv-grid { grid-template-columns: 1fr; }
+      .grid-3, .steps { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
@@ -324,23 +353,23 @@
         <a href="#care">User Care</a>
         <a href="#company">Company</a>
         <a href="#privacy">Privacy</a>
-        <a href="#deletion">Data Deletion</a>
+        <a href="#deletion">Deletion</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
         <div>
-          <div class="pill"><span class="dot" aria-hidden="true"></span> UK Registered Mobile Studio</div>
+          <div class="pill"><span class="dot" aria-hidden="true"></span> Mobile Engineering Studio</div>
           <h1>Technology that respects people and everyday life.</h1>
           <p>
-            <strong>IPIXEL LTD</strong> designs, engineers, and maintains mobile applications focused on
-            clarity, reliability, and practical utility. We care about our users&rsquo; time, privacy,
-            and device health — building software that makes daily life simpler and more modern.
+            We build calm, dependable mobile applications with user care, restraint in permissions,
+            and clear compliance at the foundation.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="mailto:ipixelsupport@gmail.com">Contact Support</a>
-            <button class="btn btn-secondary" type="button" id="copy-email">Copy ipixelsupport@gmail.com</button>
+            <a class="btn btn-primary" href="mailto:ipixelsupport@gmail.com?subject=Support%20Request">Contact Support</a>
+            <button class="btn btn-secondary" type="button" id="copy-email">Copy support email</button>
           </div>
         </div>
         <div class="hero-visual">
@@ -377,120 +406,123 @@
 
       <div class="metrics">
         <div class="metric">
-          <div class="metric-val">Mobile-First</div>
-          <div class="metric-lbl">Android &amp; cross-platform focus</div>
+          <div class="metric-val">Android-First</div>
+          <div class="metric-lbl">Google Play release focus</div>
         </div>
         <div class="metric">
-          <div class="metric-val">Privacy-Led</div>
-          <div class="metric-lbl">Minimal data footprint</div>
+          <div class="metric-val">Zero Ad-Tech</div>
+          <div class="metric-lbl">No data brokerage</div>
         </div>
         <div class="metric">
-          <div class="metric-val">UK Entity</div>
-          <div class="metric-lbl">Company No. 17448835</div>
+          <div class="metric-val">Minimal Scope</div>
+          <div class="metric-lbl">Feature-bound permissions</div>
         </div>
         <div class="metric">
           <div class="metric-val">Direct Care</div>
-          <div class="metric-lbl">ipixelsupport@gmail.com</div>
+          <div class="metric-lbl">Human triage &amp; fixes</div>
         </div>
       </div>
 
       <section id="mission">
         <div class="sec-head">
-          <h2>Our Mission &amp; Vision</h2>
+          <h2>Mission &amp; Principles</h2>
         </div>
         <p class="sec-sub">
-          We believe technology should move the world forward quietly — without dark patterns,
-          aggressive tracking, or unnecessary complexity. Our goal is to craft durable software that
-          helps people work faster, stay organized, and feel confident about their digital space.
+          Software should move everyday life forward quietly — without dark patterns,
+          unnecessary background load, or opaque telemetry.
         </p>
         <div class="grid-3">
           <div class="card">
-            <div class="icon-box" aria-hidden="true">01</div>
-            <h3>Practical Innovation</h3>
-            <p>We adopt modern engineering practices only where they deliver real speed, stability, and battery efficiency.</p>
+            <div class="icon-box">01</div>
+            <h3>Practical Engineering</h3>
+            <p>Modern tooling applied strictly for speed, battery efficiency, and crash resilience.</p>
           </div>
           <div class="card">
-            <div class="icon-box" aria-hidden="true">02</div>
-            <h3>Human-Centered Design</h3>
-            <p>Interfaces are built for readability, accessibility, and calm daily use across screen sizes.</p>
+            <div class="icon-box">02</div>
+            <h3>Human-Centered UX</h3>
+            <p>Clear typography, predictable flows, and accessible controls across devices.</p>
           </div>
           <div class="card">
-            <div class="icon-box" aria-hidden="true">03</div>
+            <div class="icon-box">03</div>
             <h3>Long-Term Stewardship</h3>
-            <p>We maintain clear documentation, predictable updates, and responsive support channels.</p>
+            <p>Maintained builds, documented releases, and accountable support.</p>
           </div>
         </div>
       </section>
 
       <section id="products">
         <div class="sec-head">
-          <h2>What We Build</h2>
+          <h2>Product Lines</h2>
         </div>
         <div class="grid-2">
           <div class="card">
-            <div class="icon-box" aria-hidden="true">UI</div>
-            <h3>Consumer &amp; Utility Applications</h3>
-            <p>Lightweight mobile tools focused on everyday workflows, visual polish, and dependable offline/online behavior.</p>
+            <div class="icon-box">APP</div>
+            <h3>Daily Utility Apps</h3>
+            <p>Focused mobile tools for organization, diagnostics, and routine workflows.</p>
           </div>
           <div class="card">
-            <div class="icon-box" aria-hidden="true">QA</div>
-            <h3>Release Engineering &amp; Compliance</h3>
-            <p>Structured testing, crash triage, store-policy alignment, and transparent user-rights workflows for Google Play.</p>
+            <div class="icon-box">QA</div>
+            <h3>Release &amp; Policy Operations</h3>
+            <p>Pre-release testing, crash triage, and Google Play Data Safety alignment.</p>
           </div>
         </div>
       </section>
 
       <section id="care">
         <div class="sec-head">
-          <h2>Care for Our Users</h2>
+          <h2>User Care Standards</h2>
         </div>
-        <div class="card">
-          <p>
-            Every release goes through checks for performance, permission restraint, and clear user
-            communication. We never sell personal data, and we provide straightforward channels for
-            bug reports, feedback, and account/data requests.
-          </p>
-          <ul class="clean">
-            <li><strong>Minimal permissions:</strong> Request only capabilities tied directly to active features.</li>
-            <li><strong>Honest support:</strong> Real replies via <a href="mailto:ipixelsupport@gmail.com" style="color: var(--accent);">ipixelsupport@gmail.com</a>.</li>
-            <li><strong>Continuous refinement:</strong> Fixes and UX improvements prioritized by user impact.</li>
-          </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pillar</th>
+                <th>Commitment</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Permissions</strong></td>
+                <td>Requested only when an active feature requires them.</td>
+                <td>Manifest &amp; runtime audit</td>
+              </tr>
+              <tr>
+                <td><strong>Performance</strong></td>
+                <td>Low memory footprint and predictable background behavior.</td>
+                <td>Device &amp; ANR checks</td>
+              </tr>
+              <tr>
+                <td><strong>Support</strong></td>
+                <td>Direct handling of bugs, billing questions, and appeals.</td>
+                <td>Footer helpdesk channel</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
       <section id="company">
         <div class="sec-head">
-          <h2>Corporate Details</h2>
+          <h2>Corporate Registry</h2>
         </div>
-        <div class="kv-grid">
-          <div class="kv">
-            <div class="kv-k">Legal Name</div>
-            <div class="kv-v">IPIXEL LTD</div>
-          </div>
-          <div class="kv">
-            <div class="kv-k">Company Number</div>
-            <div class="kv-v">17448835</div>
-          </div>
-          <div class="kv">
-            <div class="kv-k">Incorporated</div>
-            <div class="kv-v">9 September 2026</div>
-          </div>
-          <div class="kv">
-            <div class="kv-k">Jurisdiction</div>
-            <div class="kv-v">Private Limited Company · England &amp; Wales</div>
-          </div>
-          <div class="kv">
-            <div class="kv-k">Director &amp; PSC</div>
-            <div class="kv-v">Alla Serhiienko</div>
-          </div>
-          <div class="kv">
-            <div class="kv-k">Support Email</div>
-            <div class="kv-v"><a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a></div>
-          </div>
-        </div>
-        <div class="kv" style="margin-top: 12px;">
-          <div class="kv-k">Registered Office</div>
-          <div class="kv-v">128 City Road, London, United Kingdom, EC1V 2NX</div>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <th>Entity</th>
+                <td>IPIXEL LTD (Private Limited Company, England &amp; Wales)</td>
+              </tr>
+              <tr>
+                <th>Registration No.</th>
+                <td>17448835 · Incorporated 9 September 2026</td>
+              </tr>
+              <tr>
+                <th>Director &amp; PSC</th>
+                <td>Alla Serhiienko</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -498,17 +530,33 @@
         <div class="sec-head">
           <h2>Privacy Policy</h2>
         </div>
-        <div class="card">
-          <p>
-            This Privacy Policy explains how <strong>IPIXEL LTD</strong> handles information across our
-            Google Play applications and support channels.
-          </p>
-          <ul class="clean">
-            <li><strong>Scope:</strong> Applies to mobile apps published by IPIXEL LTD and direct correspondence.</li>
-            <li><strong>Data processing:</strong> Limited to core functionality, diagnostics, security, and support inquiries. No sale of personal data.</li>
-            <li><strong>Platform services:</strong> Core OS and Play services may process technical metadata under their own terms.</li>
-            <li><strong>Security &amp; retention:</strong> Safeguards are applied proportionally; data is retained only as needed or required by law.</li>
-          </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Handling Rule</th>
+                <th>Retention</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Diagnostics</strong></td>
+                <td>Crash traces and stability metrics used solely to fix defects.</td>
+                <td>Short operational window</td>
+              </tr>
+              <tr>
+                <td><strong>Support Messages</strong></td>
+                <td>Emails and attachments sent voluntarily for troubleshooting.</td>
+                <td>Until resolved or legally required</td>
+              </tr>
+              <tr>
+                <td><strong>Platform Layer</strong></td>
+                <td>OS and Google Play services remain governed by their own policies.</td>
+                <td>Per platform terms</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -518,23 +566,55 @@
         </div>
         <div class="card">
           <p>
-            Users may request deletion of account or personal data associated with an app by emailing
-            <a href="mailto:ipixelsupport@gmail.com" style="color: var(--accent);">ipixelsupport@gmail.com</a>
-            with the subject line <strong>Data Deletion Request</strong>, the app name, and relevant account identifiers.
+            If a release stores account identifiers or support records, deletion follows a three-step flow:
           </p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">STEP 1</div>
+              <div>Send an email with subject <strong>Data Deletion Request</strong>.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">STEP 2</div>
+              <div>Include the app name and account/ticket reference.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">STEP 3</div>
+              <div>Receive confirmation once purged or note any legal hold.</div>
+            </div>
+          </div>
           <div class="notice">
-            Deletion requests are verified and processed within applicable statutory timelines unless retention is legally required.
+            Processed within applicable statutory timelines unless retention is required by law.
           </div>
         </div>
+      </section>
+
+      <section id="faq">
+        <div class="sec-head">
+          <h2>Reviewer FAQ</h2>
+        </div>
+        <details>
+          <summary>Does IPIXEL LTD sell or broker user data?</summary>
+          <p>No. Personal data is not sold, rented, or traded to data brokers.</p>
+        </details>
+        <details>
+          <summary>How do purchases, refunds, and subscriptions work?</summary>
+          <p>All in-app transactions and refunds follow the billing rules of the distribution platform.</p>
+        </details>
+        <details>
+          <summary>Where can compliance teams verify corporate status?</summary>
+          <p>Against Companies House England &amp; Wales records using number 17448835 and the footer address.</p>
+        </details>
       </section>
     </main>
 
     <footer>
-      <div>&copy; 2026 IPIXEL LTD · 128 City Road, London, United Kingdom, EC1V 2NX</div>
-      <div style="display: flex; gap: 16px;">
+      <div>
+        <strong>IPIXEL LTD</strong> · No. 17448835 · 128 City Road, London, United Kingdom, EC1V 2NX
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
         <a href="#privacy">Privacy</a>
-        <a href="#deletion">Data Deletion</a>
-        <a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a>
+        <a href="#deletion">Deletion</a>
+        <a class="link" href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a>
       </div>
     </footer>
   </div>
@@ -548,7 +628,7 @@
         try {
           await navigator.clipboard.writeText(email);
           const prev = btn.textContent;
-          btn.textContent = 'Copied!';
+          btn.textContent = 'Copied';
           setTimeout(function () { btn.textContent = prev; }, 1800);
         } catch (_) {
           window.location.href = 'mailto:' + email;
