@@ -1,766 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IPIXEL LTD — Mobile Applications &amp; Engineering Studio</title>
-  <meta name="description" content="IPIXEL LTD builds thoughtful, reliable mobile applications and digital products with user care, privacy, and Google Play compliance at the core." />
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #070b14;
-      --surface: #0e1526;
-      --surface-2: #141e35;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --ok: #34d399;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(900px 420px at 15% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
-        radial-gradient(800px 420px at 85% 5%, rgba(129, 140, 248, 0.14), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 22px 72px;
-    }
-    header.nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 0;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 11, 20, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #070b14;
-      font-weight: 900;
-      font-size: 15px;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 10px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .nav-links a:hover {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-      padding: 46px 0 32px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #bae6fd;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(32px, 4.6vw, 50px);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-    }
-    .hero p {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #060a12;
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .hero-visual {
-      background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
-    }
-    .hero-visual svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-    }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin: 18px 0 42px;
-    }
-    .metric {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .metric-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .metric-lbl {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 2px;
-    }
-    section {
-      padding: 34px 0;
-      scroll-margin-top: 76px;
-    }
-    .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    h2 {
-      margin: 0;
-      font-size: 26px;
-      letter-spacing: -0.025em;
-    }
-    .sec-sub {
-      color: var(--muted);
-      font-size: 14.5px;
-      max-width: 70ch;
-      margin: 0 0 20px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .card h3 {
-      margin: 10px 0 8px;
-      font-size: 18px;
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14.5px;
-    }
-    th, td {
-      padding: 14px 18px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    tr:last-child td { border-bottom: none; }
-    th {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: var(--surface-2);
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .step {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .step-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .notice {
-      margin-top: 16px;
-      padding: 15px 18px;
-      border-radius: 14px;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      color: #d1fae5;
-      font-size: 14px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn[aria-selected="true"] {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-    .policy-panel[hidden] { display: none; }
-    .policy-doc h3 {
-      margin: 20px 0 6px;
-      font-size: 16px;
-    }
-    .policy-doc p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 10px;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      list-style: none;
-    }
-    details p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    a.link { color: var(--accent); text-decoration: none; }
-    a.link:hover { text-decoration: underline; }
-    footer {
-      margin-top: 38px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px 24px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3, .steps { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPIXEL LTD – Mobile apps studio</title>
+<meta name="description" content="IPIXEL LTD is a UK company that builds Android apps. Our app DeepCap shows live subtitles on your device without collecting personal data.">
+<link rel="canonical" href="https://zullu1370.github.io/ipixel.app/">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="#top">
-        <span class="brand-mark">iP</span>
-        <span>IPIXEL LTD</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#mission">Mission</a>
-        <a href="#products">Products</a>
-        <a href="#care">User Care</a>
-        <a href="#company">Company</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#deletion">Deletion</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </header>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#top"><span class="mark">iP</span><span>IPIXEL LTD</span></a>
+  <nav aria-label="Main">
+    <a href="#products">Products</a>
+    <a href="#permissions">Permissions</a>
+    <a href="#company">Company</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="#support">Support</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
 
-    <main id="top">
-      <section class="hero">
-        <div>
-          <div class="pill"><span class="dot" aria-hidden="true"></span> Mobile Engineering Studio</div>
-          <h1>Technology that respects people and everyday life.</h1>
-          <p>
-            We build calm, dependable mobile applications with user care, restraint in permissions,
-            and clear compliance at the foundation.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:ipixelsupport@gmail.com?subject=Support%20Request">Contact Support</a>
-            <button class="btn btn-secondary" type="button" id="copy-email">Copy support email</button>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <svg viewBox="0 0 520 340" role="img" aria-label="Mobile engineering and user-first architecture illustration">
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#818cf8" stop-opacity="0.12" />
-              </linearGradient>
-              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#818cf8" />
-              </linearGradient>
-            </defs>
-            <rect width="520" height="340" rx="14" fill="#0a1020" />
-            <circle cx="420" cy="70" r="110" fill="url(#g1)" />
-            <rect x="34" y="34" width="210" height="272" rx="22" fill="#111b33" stroke="#334155" stroke-width="2" />
-            <rect x="52" y="62" width="174" height="84" rx="12" fill="url(#g1)" />
-            <rect x="52" y="162" width="174" height="18" rx="6" fill="#1e293b" />
-            <rect x="52" y="190" width="124" height="14" rx="6" fill="#1e293b" />
-            <rect x="52" y="224" width="174" height="58" rx="12" fill="#0f172a" stroke="#1e293b" />
-            <rect x="274" y="54" width="212" height="106" rx="16" fill="#111b33" stroke="#334155" />
-            <text x="296" y="92" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">User-First Builds</text>
-            <text x="296" y="118" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Clean UI · Low overhead</text>
-            <rect x="296" y="132" width="120" height="8" rx="4" fill="url(#g2)" />
-            <rect x="274" y="180" width="212" height="106" rx="16" fill="#111b33" stroke="#334155" />
-            <text x="296" y="218" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Privacy &amp; Trust</text>
-            <text x="296" y="244" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Transparent controls &amp; support</text>
-            <circle cx="446" cy="264" r="10" fill="#34d399" fill-opacity="0.25" />
-            <circle cx="446" cy="264" r="5" fill="#34d399" />
-          </svg>
-        </div>
-      </section>
-
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-val">Android-First</div>
-          <div class="metric-lbl">Google Play release focus</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">Zero Ad-Tech</div>
-          <div class="metric-lbl">No data brokerage</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">Minimal Scope</div>
-          <div class="metric-lbl">Feature-bound permissions</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">Direct Care</div>
-          <div class="metric-lbl">Human triage &amp; fixes</div>
-        </div>
-      </div>
-
-      <section id="mission">
-        <div class="sec-head">
-          <h2>Mission &amp; Principles</h2>
-        </div>
-        <p class="sec-sub">
-          Software should move everyday life forward quietly — without dark patterns,
-          unnecessary background load, or opaque telemetry.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon-box">01</div>
-            <h3>Practical Engineering</h3>
-            <p>Modern tooling applied strictly for speed, battery efficiency, and crash resilience.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box">02</div>
-            <h3>Human-Centered UX</h3>
-            <p>Clear typography, predictable flows, and accessible controls across devices.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box">03</div>
-            <h3>Long-Term Stewardship</h3>
-            <p>Maintained builds, documented releases, and accountable support.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="products">
-        <div class="sec-head">
-          <h2>Products</h2>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="icon-box">DC</div>
-            <h3>DeepCap (Live Subtitles)</h3>
-            <p>On-device real-time captions for microphone and system audio with optional offline translation.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box">QA</div>
-            <h3>Release &amp; Policy Operations</h3>
-            <p>Pre-release testing, crash triage, and Google Play Data Safety alignment.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="care">
-        <div class="sec-head">
-          <h2>User Care Standards</h2>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Pillar</th>
-                <th>Commitment</th>
-                <th>Verification</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Permissions</strong></td>
-                <td>Requested only when an active feature requires them.</td>
-                <td>Manifest &amp; runtime audit</td>
-              </tr>
-              <tr>
-                <td><strong>Performance</strong></td>
-                <td>Low memory footprint and predictable background behavior.</td>
-                <td>Device &amp; ANR checks</td>
-              </tr>
-              <tr>
-                <td><strong>Support</strong></td>
-                <td>Direct handling of bugs, billing questions, and appeals.</td>
-                <td>Footer helpdesk channel</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="company">
-        <div class="sec-head">
-          <h2>Corporate Registry</h2>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <tbody>
-              <tr>
-                <th>Entity</th>
-                <td>IPIXEL LTD (Private Limited Company, England &amp; Wales)</td>
-              </tr>
-              <tr>
-                <th>Registration No.</th>
-                <td>17448835 · Incorporated 9 September 2026</td>
-              </tr>
-              <tr>
-                <th>Director &amp; PSC</th>
-                <td>Alla Serhiienko</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="privacy">
-        <div class="sec-head">
-          <h2>Privacy Policy</h2>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Privacy policy documents">
-          <button class="tab-btn" role="tab" aria-selected="true" data-target="policy-studio">Studio Overview</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-target="policy-live-caption">DeepCap (Live Caption)</button>
-        </div>
-
-        <div id="policy-studio" class="card policy-panel policy-doc">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Category</th>
-                  <th>Handling Rule</th>
-                  <th>Retention</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Diagnostics</strong></td>
-                  <td>Crash traces and stability metrics used solely to fix defects.</td>
-                  <td>Short operational window</td>
-                </tr>
-                <tr>
-                  <td><strong>Support Messages</strong></td>
-                  <td>Emails and attachments sent voluntarily for troubleshooting.</td>
-                  <td>Until resolved or legally required</td>
-                </tr>
-                <tr>
-                  <td><strong>Platform Layer</strong></td>
-                  <td>OS and Google Play services remain governed by their own policies.</td>
-                  <td>Per platform terms</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="policy-live-caption" class="card policy-panel policy-doc" hidden>
-          <p><strong>Privacy Policy for Live Caption</strong> · Last updated: December 25, 2026</p>
-          <p>
-            This Privacy Policy describes how the Android app &ldquo;Live Caption&rdquo; (the &ldquo;App&rdquo;),
-            provided by IPIXEL LTD (&ldquo;we&rdquo;, &ldquo;us&rdquo;), handles information.
-          </p>
-          <h3>Summary</h3>
-          <p>
-            The App shows real-time captions for sound on your phone. Speech recognition runs entirely on your device.
-            We do not collect, store, transmit, sell or share any personal data. We operate no servers for the App,
-            and the App has no accounts, no advertising and no analytics.
-          </p>
-          <h3>What the App accesses and why</h3>
-          <p>
-            <strong>Audio (microphone or system audio).</strong> If you choose the microphone as the source, the App uses
-            the <code>RECORD_AUDIO</code> permission. If you choose system audio, Android shows a screen-capture
-            permission dialog; the App uses it only to capture audio played by other apps (Android&rsquo;s audio
-            playback capture). The App does not capture your screen, images or video. Audio is processed in memory on
-            your device only to produce captions in real time. It is not recorded, not saved to storage and not sent
-            anywhere. Speech recognition models are bundled inside the App and run locally.
-          </p>
-          <p>
-            <strong>Display over other apps.</strong> The App uses the &ldquo;Display over other apps&rdquo; permission
-            only to draw the caption window on top of other apps. It does not read or collect the content of other apps.
-          </p>
-          <p>
-            <strong>Notifications.</strong> The App shows a notification while captions are running, as required by
-            Android for foreground services. It lets you stop the captions.
-          </p>
-          <p>
-            <strong>Internet.</strong> The App declares the <code>INTERNET</code> permission only so that language packs
-            for the optional translation feature can be downloaded. Captioning without translation works fully offline.
-          </p>
-          <h3>Information we collect</h3>
-          <p>
-            We collect no personal data. We do not collect your audio, the text of your captions, your location, your
-            contacts, your device identifiers or any other personal information, and we do not receive any such
-            information from the App.
-          </p>
-          <h3>Information stored on your device</h3>
-          <p>
-            The App stores only your settings (for example the caption language, text size and background opacity) in
-            its private storage on your device. This data never leaves your device. It is deleted when you uninstall
-            the App or clear its data in Android settings.
-          </p>
-          <h3>Translation (optional)</h3>
-          <p>
-            If you turn on translation, the App uses Google ML Kit on-device translation. When you select a language,
-            Google ML Kit downloads the language pack for it to your device, and Google Play services may be involved in
-            this download. Translation itself is performed on your device, and caption text is not sent to us. Google
-            ML Kit and Google Play services may collect limited technical or diagnostic information in line with
-            Google&rsquo;s own terms. See
-            <a class="link" href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>
-            and <a class="link" href="https://policies.google.com/privacy">Google Privacy Policy</a>. If you do not use
-            translation, no language packs are downloaded.
-          </p>
-          <h3>Sharing &amp; third-party components</h3>
-          <p>
-            We do not sell, rent, trade or share personal data with anyone. The App contains no advertising or
-            analytics libraries and no tracking. It uses open-source speech technology (Sherpa-ONNX and speech
-            recognition models) running locally without network access, and Google ML Kit for optional translation.
-          </p>
-          <h3>Responsible use, children, security, rights &amp; changes</h3>
-          <p>
-            Please respect other people&rsquo;s privacy and local laws when captioning calls, meetings or conversations.
-            The App is not directed at children under 13. Because audio and captions stay on your device, we hold no
-            user data to access, correct, delete or expose; clear app data or uninstall to remove local settings.
-            Updates are published at
-            <a class="link" href="https://zullu1370.github.io/ipixel.app/#privacy">https://zullu1370.github.io/ipixel.app/#privacy</a>
-            with an updated date.
-          </p>
-        </div>
-      </section>
-
-      <section id="deletion">
-        <div class="sec-head">
-          <h2>Account &amp; Data Deletion</h2>
-        </div>
-        <div class="card">
-          <p>
-            If a release stores account identifiers or support records, deletion follows a three-step flow:
-          </p>
-          <div class="steps">
-            <div class="step">
-              <div class="step-num">STEP 1</div>
-              <div>Send an email with subject <strong>Data Deletion Request</strong>.</div>
-            </div>
-            <div class="step">
-              <div class="step-num">STEP 2</div>
-              <div>Include the app name and account/ticket reference.</div>
-            </div>
-            <div class="step">
-              <div class="step-num">STEP 3</div>
-              <div>Receive confirmation once purged or note any legal hold.</div>
-            </div>
-          </div>
-          <div class="notice">
-            Processed within applicable statutory timelines unless retention is required by law.
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <div class="sec-head">
-          <h2>Reviewer FAQ</h2>
-        </div>
-        <details>
-          <summary>Does IPIXEL LTD sell or broker user data?</summary>
-          <p>No. Personal data is not sold, rented, or traded to data brokers.</p>
-        </details>
-        <details>
-          <summary>How do purchases, refunds, and subscriptions work?</summary>
-          <p>All in-app transactions and refunds follow the billing rules of the distribution platform.</p>
-        </details>
-        <details>
-          <summary>Where can compliance teams verify corporate status?</summary>
-          <p>Against Companies House England &amp; Wales records using number 17448835 and the footer address.</p>
-        </details>
-      </section>
-    </main>
-
-    <footer>
-      <div>
-        <strong>IPIXEL LTD</strong> · No. 17448835 · 128 City Road, London, United Kingdom, EC1V 2NX
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-        <a href="#privacy">Privacy</a>
-        <a href="#deletion">Deletion</a>
-        <a class="link" href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a>
-      </div>
-    </footer>
+<main id="top">
+<section class="hero">
+  <h1>Android apps that respect your privacy.</h1>
+  <p>IPIXEL LTD is a UK company that builds small, dependable mobile apps. We ask for the permissions a feature needs, keep data on your device and don't show ads.</p>
+  <div class="row">
+    <a class="btn p" href="privacy.html">Read the Privacy Policy</a>
+    <a class="btn" href="mailto:ipixelsupport@gmail.com?subject=Support%20request">Contact support</a>
   </div>
+</section>
 
-  <script>
-    (function () {
-      const btn = document.getElementById('copy-email');
-      if (btn) {
-        const email = 'ipixelsupport@gmail.com';
-        btn.addEventListener('click', async function () {
-          try {
-            await navigator.clipboard.writeText(email);
-            const prev = btn.textContent;
-            btn.textContent = 'Copied';
-            setTimeout(function () { btn.textContent = prev; }, 1800);
-          } catch (_) {
-            window.location.href = 'mailto:' + email;
-          }
-        });
-      }
+<section id="products">
+  <h2>Our app: DeepCap</h2>
+  <div class="grid">
+    <div class="card"><h3>Live subtitles</h3><p>DeepCap shows real-time captions in a floating window, for your microphone or for sound playing on your phone.</p></div>
+    <div class="card"><h3>Works on your device</h3><p>Speech recognition runs locally. Audio is not recorded, saved or sent to us or anyone else.</p></div>
+    <div class="card"><h3>Optional translation</h3><p>Captions can be translated with Google ML Kit. Language packs are downloaded once; without translation the app works offline.</p></div>
+  </div>
+  <p style="margin-top:14px">No accounts, no ads and no analytics. Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+</section>
 
-      const tabs = document.querySelectorAll('.tab-btn');
-      const panels = document.querySelectorAll('.policy-panel');
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          const targetId = tab.getAttribute('data-target');
-          tabs.forEach(function (t) {
-            t.setAttribute('aria-selected', String(t === tab));
-          });
-          panels.forEach(function (panel) {
-            panel.hidden = panel.id !== targetId;
-          });
-        });
-      });
-    })();
-  </script>
+<section id="permissions">
+  <h2>Why DeepCap asks for permissions</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Permission</th><th>Why we need it</th><th>When it is used</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Microphone</th><td>To caption speech picked up by the microphone.</td><td>Only if you choose the microphone as the audio source.</td></tr>
+      <tr><th scope="row">Screen capture dialog (media projection)</th><td>Android requires it to capture audio played by other apps. DeepCap does not capture the screen, images or video.</td><td>Only if you choose system audio as the source.</td></tr>
+      <tr><th scope="row">Display over other apps</th><td>To draw the caption window above other apps. DeepCap does not read their content.</td><td>While captions are running.</td></tr>
+      <tr><th scope="row">Foreground service and notification</th><td>Android requires it to keep captions running and lets you stop them.</td><td>While captions are running.</td></tr>
+      <tr><th scope="row">Internet</th><td>To download translation language packs.</td><td>Only if you turn on translation.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="company">
+  <h2>Company details</h2>
+  <div class="tw"><table><tbody>
+    <tr><th scope="row">Company</th><td>IPIXEL LTD, private limited company registered in England and Wales</td></tr>
+    <tr><th scope="row">Company number</th><td>17448835, incorporated 9 September 2026 (<a href="https://find-and-update.company-information.service.gov.uk/company/17448835">check at Companies House</a>)</td></tr>
+    <tr><th scope="row">Director</th><td>Alla Serhiienko</td></tr>
+    <tr><th scope="row">Registered office</th><td>128 City Road, London, United Kingdom, EC1V 2NX</td></tr>
+    <tr><th scope="row">Contact</th><td><a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="support">
+  <h2>Support and data deletion</h2>
+  <p>Write to <a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a> for bugs and questions. We answer by email.</p>
+  <p>DeepCap has no accounts, and we hold no data about your use of the app. To remove everything the app stores on your phone (your settings), uninstall it or clear its data in Android settings. If you have emailed us and want your messages deleted, send an email with the subject <strong>Data Deletion Request</strong> and we will confirm once it is done.</p>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Does DeepCap record or upload my audio?</summary><p>No. Audio is processed in memory on your device to produce captions and is then discarded.</p></details>
+  <details><summary>Do you sell or share personal data?</summary><p>No. We collect no personal data, so there is nothing to sell or share. The app has no advertising or analytics.</p></details>
+  <details><summary>Who is behind DeepCap?</summary><p>IPIXEL LTD, company number 17448835. You can verify it on the Companies House register.</p></details>
+</section>
+</main>
+
+<footer>
+  <div><strong>IPIXEL LTD</strong>, No. 17448835, 128 City Road, London, United Kingdom, EC1V 2NX</div>
+  <div class="row"><a href="privacy.html">Privacy Policy</a><a href="mailto:ipixelsupport@gmail.com">ipixelsupport@gmail.com</a></div>
+</footer>
+</div>
 </body>
 </html>
